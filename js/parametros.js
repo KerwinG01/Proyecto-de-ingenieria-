@@ -19,6 +19,7 @@ export const PARAMETROS_POR_DEFECTO = Object.freeze({
   bolsasMax: 4,
   p: 0.70,
   distanciaAdyacenciaKm: 2,
+  pSubsectorDistinto: 0.8,
 });
 
 /** Devuelve una copia nueva de la configuración base. */
@@ -101,6 +102,9 @@ export function validarParametros(parametros) {
 
   if (!Number.isFinite(config.p) || config.p < 0 || config.p > 1) {
     error("p", "VALOR_INVALIDO", "La probabilidad p debe estar entre 0 y 1.");
+  }
+  if (!Number.isFinite(config.pSubsectorDistinto) || config.pSubsectorDistinto < 0 || config.pSubsectorDistinto > 1) {
+    error("pSubsectorDistinto", "VALOR_INVALIDO", "La proximidad entre subsectores debe estar entre 0 y 1.");
   }
   if (!Number.isFinite(config.distanciaAdyacenciaKm) || config.distanciaAdyacenciaKm < 0) {
     error("distanciaAdyacenciaKm", "VALOR_INVALIDO", "La distancia de adyacencia debe ser un número igual o mayor que cero.");

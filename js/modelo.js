@@ -10,8 +10,10 @@ export function crearHogar({
   alias,
   referenciaEntrega,
   consentimiento = false,
+  subsector = null,
 }) {
-  return { id, microzona, alias, referenciaEntrega, consentimiento };
+  // subsector (opcional, Etapa 5): mitad de la microzona usada para la afinidad de recorrido.
+  return { id, microzona, alias, referenciaEntrega, consentimiento, ...(subsector ? { subsector } : {}) };
 }
 
 /** Crea un reciclador y copia sus colecciones para evitar referencias compartidas. */
@@ -25,7 +27,10 @@ export function crearReciclador({
   activo = true,
   asignacionesHistoricas = 0,
   tasaConfiabilidad = 0.70,
+  rol = "titular",
+  subsector = null,
 }) {
+  // rol (Etapa 5): "titular" recibe la primera oferta; "suplente" solo entra en la cascada.
   return {
     id,
     nombre,
@@ -36,6 +41,8 @@ export function crearReciclador({
     activo,
     asignacionesHistoricas,
     tasaConfiabilidad,
+    rol: rol === "suplente" ? "suplente" : "titular",
+    ...(subsector ? { subsector } : {}),
   };
 }
 

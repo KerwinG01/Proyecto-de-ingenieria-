@@ -21,6 +21,19 @@ function combinarParametros(parametros = {}) {
 
 const normalizar = normalizarTexto;
 
+/**
+ * Etapa 5: orden de prioridad por rol antes del puntaje S.
+ * Sin subsectores: titulares (0) antes que el suplente (1).
+ * Con subsectores: titular del mismo subsector del hogar (0), suplente (1) y titular
+ * del otro subsector (2), para que los rechazos no dispersen los recorridos.
+ */
+function ordenRol(reciclador, hogar = null) {
+  if (reciclador?.rol === "suplente") return 1;
+  if (hogar?.subsector && reciclador?.subsector &&
+      normalizar(hogar.subsector) !== normalizar(reciclador.subsector)) return 2;
+  return 0;
+}
+
 function compararIds(a, b) {
   const idA = String(a.id);
   const idB = String(b.id);
@@ -250,8 +263,12 @@ export function calcularPuntaje({
   const mismaMicrozona = normalizar(hogar?.microzona) === normalizar(reciclador?.microzona);
   const distanciaValida = Number.isFinite(Number(distanciaKm)) && distanciaKm !== null && distanciaKm !== "";
   const distancia = distanciaValida ? Number(distanciaKm) : null;
-  const P = mismaMicrozona ? 1 :
-    distancia !== null && distancia >= 0 && distancia <= config.distanciaAdyacenciaKm ? 0.5 : 0;
+  // Etapa 5: afinidad por subsector. Si hogar y reciclador declaran subsector, dentro de la
+  // misma microzona P = 1 en el mismo subsector y P = pSubsectorDistinto en el otro.
+  const usaSubsector = mismaMicrozona && hogar?.subsector && reciclador?.subsector;
+  const P = mismaMicrozona
+    ? (usaSubsector && normalizar(hogar.subsector) !== normalizar(reciclador.subsector) ? config.pSubsectorDistinto : 1)
+    : distancia !== null && distancia >= 0 && distancia <= config.distanciaAdyacenciaKm ? 0.5 : 0;
   const cupo = Number(reciclador?.cupo);
   const H = cupo > 0 ? 1 - cantidadAsignada / cupo : 0;
   const maximoHistorico = Number(asignacionesHistoricasMaximas) || 0;
@@ -322,7 +339,8 @@ export function rankearCandidatos({
 
   const compatibles = evaluados
     .filter((item) => item.compatibilidad.compatible)
-    .sort((a, b) => b.puntaje.S - a.puntaje.S || compararIds(a.reciclador, b.reciclador));
+    .sort((a, b) => ordenRol(a.reciclador, hogar) - ordenRol(b.reciclador, hogar) ||
+      b.puntaje.S - a.puntaje.S || compararIds(a.reciclador, b.reciclador));
   return { compatibles, evaluados };
 }
 
@@ -424,7 +442,8 @@ export function resolverCascada({
     candidatos.sort((a, b) => {
       if (a.reciclador.id === recicladorOfertadoId) return -1;
       if (b.reciclador.id === recicladorOfertadoId) return 1;
-      return b.puntaje.S - a.puntaje.S || compararIds(a.reciclador, b.reciclador);
+      return ordenRol(a.reciclador, hogar) - ordenRol(b.reciclador, hogar) ||
+        b.puntaje.S - a.puntaje.S || compararIds(a.reciclador, b.reciclador);
     });
   }
   const intentosDisponibles = Math.max(0, Number(config.k) - intentos.length);

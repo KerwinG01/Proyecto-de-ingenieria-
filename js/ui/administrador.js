@@ -13,6 +13,9 @@ import { crearEscenarioPrueba } from "../escenario-prueba.js";
 import { crearDatosIniciales } from "./servicios.js";
 import { descartarKpiCalculados, renderizarModoPrueba } from "./modo-prueba.js";
 import { borrarCuentasDemo } from "./autenticacion.js";
+import { PARAMETROS_SARM, planificarFranja } from "../sarm.js";
+import { ESCENARIOS, simularPiloto } from "../simulador-piloto.js";
+import { fechaSabadoProximo } from "./comun.js";
 
 export function renderizarAdministrador(raiz, contexto) {
   dibujar();
@@ -29,6 +32,11 @@ export function renderizarAdministrador(raiz, contexto) {
       <div class="campo-cupo">
         <label for="cupo-${escaparHtml(reciclador.id)}">Cupo de ${escaparHtml(reciclador.nombre || reciclador.id)}</label>
         <input id="cupo-${escaparHtml(reciclador.id)}" name="cupo-${escaparHtml(reciclador.id)}" type="number" min="1" step="1" value="${escaparHtml(reciclador.cupo)}" required>
+        <label for="rol-${escaparHtml(reciclador.id)}">Rol en la cascada</label>
+        <select id="rol-${escaparHtml(reciclador.id)}" name="rol-${escaparHtml(reciclador.id)}">
+          <option value="titular" ${reciclador.rol === "suplente" ? "" : "selected"}>Titular (primera oferta)</option>
+          <option value="suplente" ${reciclador.rol === "suplente" ? "selected" : ""}>Suplente (solo en la cascada)</option>
+        </select>
         <p><strong>Confiabilidad:</strong> ${(calcularTasaConfiabilidad(reciclador, estado.solicitudes) * 100).toFixed(1)} %</p>
         <p class="texto-ayuda">Resultados cerrados usados: ${finalizadas} (atendidas + fallidas).</p>
       </div>`;
@@ -84,6 +92,7 @@ export function renderizarAdministrador(raiz, contexto) {
           </div>
         </form>
         ${dibujarDatosDemo(estado)}
+        ${dibujarPlanSarm(estado)}
         <section class="seccion-indicadores" aria-labelledby="indicadores-titulo">
           <header class="encabezado-vista">
             <p class="ceja">Seguimiento del piloto</p>
@@ -99,6 +108,7 @@ export function renderizarAdministrador(raiz, contexto) {
     raiz.querySelector("#restaurar-parametros").addEventListener("click", restaurar);
     raiz.querySelector("[data-cargar-escenario]").addEventListener("click", cargarEscenario);
     raiz.querySelector("[data-restablecer-demo]").addEventListener("click", restablecerDemo);
+    raiz.querySelector("[data-cargar-semana]").addEventListener("click", cargarSemanaPiloto);
     renderizarModoPrueba(raiz.querySelector("#contenedor-modo-prueba"), { obtenerEstado: contexto.obtenerEstado });
   }
 
@@ -158,6 +168,41 @@ export function renderizarAdministrador(raiz, contexto) {
       </div>`;
   }
 
+  /** Etapa 5: planificación SARM de la próxima franja (ecuaciones 4 a 8 y 14 corregidas). */
+  function dibujarPlanSarm(estado) {
+    const fecha = fechaSabadoProximo();
+    const config = { ...PARAMETROS_SARM, distanciaAcopioKm: 0.3, phi: 0.69, alfa: 2.0 };
+    const solicitudes = estado.solicitudes.filter((s) => s.fechaServicio === fecha);
+    const titulares = estado.recicladores.filter((r) => r.rol !== "suplente" && r.activo !== false).length || 1;
+    const plan = planificarFranja({ solicitudes, recicladores: estado.recicladores, areaPorRecicladorKm2: config.areaKm2 / titulares, parametros: config });
+    const filas = plan.filas.map((f) => `
+      <tr>
+        <th scope="row">${escaparHtml(f.recicladorId)}</th>
+        <td>${f.rol === "suplente" ? "Suplente" : "Titular"}</td>
+        <td>${f.solicitudes}</td>
+        <td>${f.bolsas}</td>
+        <td>${f.volumenM3.toFixed(2)} m³</td>
+        <td>${f.longitudKm.toFixed(2)} km</td>
+        <td>${f.viajes}</td>
+        <td>${Math.round(f.tiempoMin)} min</td>
+        <td><strong>${(f.utilizacion * 100).toFixed(0)} %</strong></td>
+        <td>${f.alertas.length ? escaparHtml(f.alertas.join(" ")) : "Sin alertas"}</td>
+      </tr>`).join("");
+    return `
+      <section class="tarjeta" aria-labelledby="plan-sarm-titulo">
+        <h2 id="plan-sarm-titulo">Planificación SARM de la franja del ${escaparHtml(fecha)}</h2>
+        <p>Estima, antes de salir, el recorrido, los viajes al punto de consolidación y la utilización de cada reciclador con las solicitudes asignadas o confirmadas.
+        Usa φ = ${config.phi} (volumen real / declarado), α = ${config.alfa} (recorrido por calles / modelo) y d<sub>c</sub> = ${config.distanciaAcopioKm} km, calibrados con la simulación de la Etapa 5; en el piloto se recalculan con los cierres reales.</p>
+        <div class="tabla-desplazable">
+          <table class="tabla-plan">
+            <thead><tr><th scope="col">Reciclador</th><th scope="col">Rol</th><th scope="col">Solicitudes</th><th scope="col">Bolsas</th><th scope="col">Volumen</th><th scope="col">Recorrido</th><th scope="col">Viajes</th><th scope="col">Tiempo</th><th scope="col">Utilización</th><th scope="col">Alertas</th></tr></thead>
+            <tbody>${filas || "<tr><td colspan='10'>No hay recicladores registrados.</td></tr>"}</tbody>
+          </table>
+        </div>
+        <p class="texto-ayuda">Meta K5: utilización entre 60 % y 85 %. Si un titular supera 85 %, mueve solicitudes al suplente o a la franja siguiente.</p>
+      </section>`;
+  }
+
   function dibujarDatosDemo(estado) {
     return `
       <section class="tarjeta" aria-labelledby="datos-demo-titulo">
@@ -166,6 +211,7 @@ export function renderizarAdministrador(raiz, contexto) {
         <p class="texto-ayuda">El escenario de prueba crea una solicitud por caso (CP-01 a CP-04, CAS-01, CAS-02a, CAS-02b) más solicitudes confirmadas, atendidas, fallidas y canceladas, usando el mismo motor. Ambas acciones reemplazan los datos guardados en este navegador.</p>
         <div class="acciones">
           <button class="boton primario" type="button" data-cargar-escenario>Cargar escenario de prueba</button>
+          <button class="boton primario" type="button" data-cargar-semana>Cargar semana piloto simulada (50 hogares)</button>
           <button class="boton peligro" type="button" data-restablecer-demo>Restablecer datos base</button>
         </div>
       </section>`;
@@ -178,6 +224,21 @@ export function renderizarAdministrador(raiz, contexto) {
     descartarKpiCalculados();
     contexto.actualizarEstado(() => ({ ...estado, parametros: actual.parametros }));
     mostrarAviso(raiz, `Escenario de prueba cargado: ${estado.solicitudes.length} solicitudes. Revísalo en las vistas de Reciclador y Facilitador.`, "exito");
+  }
+
+  /** Etapa 5: carga una semana simulada del piloto (estado del viernes en la noche). */
+  function cargarSemanaPiloto() {
+    const actual = contexto.obtenerEstado();
+    if (!window.confirm("¿Reemplazar los datos guardados por una semana simulada del piloto (50 hogares, 2 titulares y 1 suplente)?")) return;
+    const { estadoDemo } = simularPiloto({ escenario: ESCENARIOS.E5, semilla: 2027, supuestos: { semanas: 1, fechaInicio: fechaSabadoProximo() }, hastaViernes: true });
+    descartarKpiCalculados();
+    const mensajes = estadoDemo.solicitudes.filter((s) => s.estado === "CONFIRMADA").slice(0, 5).map((s) => ({
+      destinatario: `Hogar ${s.hogarId}`,
+      texto: `Su recolección quedó confirmada para el sábado de 8:00 a 12:00 con el reciclador ${s.recicladorId}. Responda 2 si no podrá entregar.`,
+      fecha: new Date().toISOString(),
+    }));
+    contexto.actualizarEstado(() => ({ ...actual, hogares: estadoDemo.hogares, recicladores: estadoDemo.recicladores, solicitudes: estadoDemo.solicitudes, eventos: estadoDemo.eventos, mensajes, distanciasKm: {} }));
+    mostrarAviso(raiz, `Semana simulada cargada: ${estadoDemo.solicitudes.length} solicitudes y ${estadoDemo.eventos.length} eventos. Revisa la planificación SARM y la vista Reciclador.`, "exito");
   }
 
   function restablecerDemo() {
@@ -225,7 +286,8 @@ export function renderizarAdministrador(raiz, contexto) {
       }
       const cambio = actualizarCupoReciclador(nuevosRecicladores, reciclador.id, validacionCupo.cupo);
       if (!cambio.ok) return mostrarAviso(raiz, cambio.mensaje || "No se pudo actualizar un cupo.", "error");
-      nuevosRecicladores = cambio.recicladores;
+      const rol = formulario.elements[`rol-${reciclador.id}`]?.value === "suplente" ? "suplente" : "titular";
+      nuevosRecicladores = cambio.recicladores.map((r) => (r.id === reciclador.id ? { ...r, rol } : r));
     }
 
     const guardado = guardarParametros(validacion.parametros);

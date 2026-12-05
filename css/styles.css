@@ -170,3 +170,9 @@ legend { padding: 0 6px; }
 .hogar-sesion p { margin: 4px 0; }
 .hogar-sesion .acciones { margin-top: 8px; }
 .hogar-vinculado { margin-bottom: 16px; border-left: 5px solid var(--verde); }
+
+/* Etapa 5: tabla de planificación SARM */
+.tabla-desplazable { overflow-x: auto; }
+.tabla-plan { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.tabla-plan th, .tabla-plan td { padding: 8px; border: 1px solid var(--borde); text-align: left; vertical-align: top; }
+.tabla-plan thead th { background: #e7f4ec; }

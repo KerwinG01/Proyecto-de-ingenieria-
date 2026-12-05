@@ -1,0 +1,528 @@
+{
+  "fecha": "2026-12-02T01:17:52.746Z",
+  "node": "v22.23.5",
+  "total": 82,
+  "correctas": 82,
+  "grupos": {
+    "Original Etapa 4": {
+      "total": 49,
+      "correctas": 49
+    },
+    "SARM": {
+      "total": 16,
+      "correctas": 16
+    },
+    "Motor": {
+      "total": 7,
+      "correctas": 7
+    },
+    "Estados": {
+      "total": 2,
+      "correctas": 2
+    },
+    "Robustez": {
+      "total": 2,
+      "correctas": 2
+    },
+    "Simulador": {
+      "total": 6,
+      "correctas": 6
+    }
+  },
+  "msOriginales": 201.540131,
+  "msNuevas": 1278.573976,
+  "pruebas": [
+    {
+      "nombre": "CP-01: San Eduardo con papel se asigna a R1, R2 o R3, nunca a R4",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CP-02: Microzona C sin recicladores compatibles queda sin disponibilidad",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CP-02b: Ciudad Jardín (microzona B) se asigna a R4",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CP-03: sin R1 y R3 disponibles, vidrio no tiene candidato en San Eduardo",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CP-03b: vidrio se asigna a R1 o R3, nunca a R2 ni R4",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CP-04: una franja de domingo no coincide con la disponibilidad del sábado",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CP-05: cupos llenos en San Eduardo no asignan a R4",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "VL-0: 0 bolsas se rechazan",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "VL-1: 1 bolsa se acepta",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "VL-4: 4 bolsas se aceptan",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "VL-5: 5 bolsas se rechazan",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "ADY-01: una distancia de 2 km permite Z y asigna P = 0,5",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CP-06: R4 a 1,5 km es compatible y recibe P = 0,5",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "DUP-01: una solicitud ya asignada se rechaza y genera alerta",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CAS-01: el primer rechazo ofrece al siguiente del ranking, nunca a R4",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CAS-02a: tres rechazos con k=3 escalan al facilitador",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CAS-02b: un vencimiento registra el intento y ofrece al siguiente",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CAS-02c: con k=2, dos rechazos agotan cascada aunque R3 siga libre",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CAS-03: el motivo del rechazo queda guardado en el intento",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CUP-01: lote de 79 solicitudes de una bolsa produce 78 asignadas y una en espera",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CUP-02: lote de 79 solicitudes de dos bolsas produce 60 asignadas y 19 en espera",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CUP-03: 26 recolecciones atendidas de un sábado no bloquean el sábado siguiente",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "EQ-01: 50 solicitudes de papel/plástico se reparten 17/17/16",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "EQ-02: un segundo lote favorece a quienes acumularon menos asignaciones históricas",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CON-01: la confiabilidad usa atendidas/(atendidas+fallidas) y conserva 0,70 sin resultados",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CON-02: la confiabilidad calculada modifica el orden de candidatos",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "EST-01: transición válida cambia estado y crea un evento con responsable y fecha",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "EST-02: transición no incluida en B6 se rechaza",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "EST-03: ASIGNADA → ASIGNADA está permitida para el siguiente intento",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "TR-02: una solicitud REGISTRADA se puede cancelar",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "TR-03: EN_ESPERA y SIN_DISPONIBILIDAD se pueden cancelar",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "REP-01: una solicitud reprogramada vuelve a validación y acepta una nueva planificación",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "PAR-01: los parámetros base son válidos",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "PAR-02: los pesos cuya suma no es 1 se rechazan",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "PAR-03: el cupo individual se actualiza sin modificar la lista original",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "IND-K2: promedia el tiempo VALIDADA → CONFIRMADA en horas",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "IND-K3: calcula tasas con solicitudes únicas y conserva el denominador",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "IND-K6: audita compatibilidad y detecta una oferta duplicada",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "IND-K7: calcula el CV poblacional contando también recicladores con cero",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "IND-K3b: con el flujo real (primera transición REGISTRADA → VALIDADA) cuenta las registradas",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "IND-K7b: K7 compara solo recicladores de la misma microzona",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "MET-01: las metas de la Tabla 16 se evalúan con cumple / no cumple",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "IDX-01: el índice de ocupación produce las mismas asignaciones que el filtrado completo",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "SIM-01a: la simulación es reproducible con la misma semilla",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "SIM-01b: con la semilla de referencia, la confirmación queda dentro de ±2 EE del modelo (ec. 11)",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "SIM-01c: con menos recicladores que k, la cascada se agota antes de k intentos",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "ESC-01a: un lote de 200 solicitudes con 8 recicladores no rompe cupos ni volumen con ambos métodos",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "CSV-01: el CSV usa punto y coma, coma decimal y escapa el texto",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "nombre": "UTL-01: utilidades de fecha y ajuste potencial",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple.",
+      "grupo": "Original Etapa 4"
+    },
+    {
+      "grupo": "SARM",
+      "nombre": "SRM-01: la ecuación 6 reproduce 1,126 km con n = 25 y A = 0,10 km²",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "SARM",
+      "nombre": "SRM-02: α escala linealmente la longitud del recorrido",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "SARM",
+      "nombre": "SRM-03: volumen planificado = φ · b · V_bolsa",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "SARM",
+      "nombre": "SRM-04: viajes al acopio con borde exacto (1,5 m³ = 1 viaje; 1,501 m³ = 2)",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "SARM",
+      "nombre": "SRM-05: caso base de la Etapa 3 (n = 25, 2 viajes, d_c = 1 km) da u ≈ 82 %",
+      "correcta": true,
+      "detalle": "T = 197.5 min; u = 82.3 %"
+    },
+    {
+      "grupo": "SARM",
+      "nombre": "SRM-06: con un punto de consolidación a 0,3 km el caso base baja a u < 60 %",
+      "correcta": true,
+      "detalle": "u = 59.0 %"
+    },
+    {
+      "grupo": "SARM",
+      "nombre": "SRM-07: ecuación 14 — t̄ = 7,7 min da cupo 26 y t̄ = 9 min da 22",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "SARM",
+      "nombre": "SRM-08: calibrarPhi exige muestras mínimas y acota φ entre 0,3 y 1,2",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "SARM",
+      "nombre": "SRM-09: calibrarAlfa recupera el factor conocido de recorridos sintéticos",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "SARM",
+      "nombre": "SRM-10: distancia por calles (Manhattan) y ruta vacía",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "SARM",
+      "nombre": "SRM-11: la ruta visita cada punto una vez y 2-opt no empeora al vecino más cercano",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "SARM",
+      "nombre": "SRM-12: un cuadrado de 4 esquinas se recorre en su perímetro exacto",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "SARM",
+      "nombre": "SRM-13: planificarFranja alerta cuando la utilización supera 85 %",
+      "correcta": true,
+      "detalle": "u planificada = 150 %"
+    },
+    {
+      "grupo": "SARM",
+      "nombre": "SRM-14: planificarFranja ignora solicitudes canceladas, fallidas o de otros recicladores",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "SARM",
+      "nombre": "SRM-15: recicladoresNecesarios da R = 2 en el caso base de la Etapa 3",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "SARM",
+      "nombre": "SRM-16: el suplente rota de forma cíclica entre tres recicladores",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "Motor",
+      "nombre": "SUP-01: el suplente nunca recibe la primera oferta si hay un titular compatible",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "Motor",
+      "nombre": "SUP-02: tras dos rechazos la cascada llega al suplente (tercer intento)",
+      "correcta": true,
+      "detalle": "R1 → R2 → R3"
+    },
+    {
+      "grupo": "Motor",
+      "nombre": "SUP-03: si los titulares no tienen cupo, el suplente recibe la oferta",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "Motor",
+      "nombre": "SUB-01: P = 1 en el mismo subsector y P = 0,8 en el otro",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "Motor",
+      "nombre": "SUB-02: sin subsector declarado el puntaje es idéntico al de la Etapa 4",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "Motor",
+      "nombre": "SUB-03: con subsectores la cascada va titular propio → suplente → titular del otro subsector",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "Motor",
+      "nombre": "SUB-04: el parámetro de proximidad entre subsectores se valida entre 0 y 1",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "Estados",
+      "nombre": "EST-ALL: las 10 × 10 transiciones coinciden con la tabla declarada (B6)",
+      "correcta": true,
+      "detalle": "20 permitidas y 80 rechazadas de 100"
+    },
+    {
+      "grupo": "Estados",
+      "nombre": "EST-02: los estados finales (ATENDIDA, FALLIDA, CANCELADA) no admiten salidas",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "Robustez",
+      "nombre": "FUZ-01: 5 000 solicitudes aleatorias — la validación nunca falla con excepción y clasifica bien",
+      "correcta": true,
+      "detalle": "77 válidas y 4923 inválidas, todas bien clasificadas"
+    },
+    {
+      "grupo": "Robustez",
+      "nombre": "FUZ-02: 300 lotes aleatorios con suplentes y subsectores respetan cupo, volumen y unicidad",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "Simulador",
+      "nombre": "SIM-P1: el piloto es reproducible con la misma semilla",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "Simulador",
+      "nombre": "SIM-P2: el balance de solicitudes cierra en cada semana",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "Simulador",
+      "nombre": "SIM-P3: la auditoría K6 da 0 asignaciones incompatibles o duplicadas en 5 pilotos",
+      "correcta": true,
+      "detalle": "2810 asignaciones auditadas; 0 incompatibles o duplicadas"
+    },
+    {
+      "grupo": "Simulador",
+      "nombre": "SIM-P4: una franja cancelada por lluvia reprograma todas sus solicitudes confirmadas",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "Simulador",
+      "nombre": "SIM-P5: un reciclador inactivo no recibe ninguna oferta esa semana",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    },
+    {
+      "grupo": "Simulador",
+      "nombre": "SIM-P6: con lluvia y recalibración de volumen, K6 sigue en 0 (regresión del hallazgo de la Etapa 5)",
+      "correcta": true,
+      "detalle": "Resultado esperado: se cumple."
+    }
+  ]
+}

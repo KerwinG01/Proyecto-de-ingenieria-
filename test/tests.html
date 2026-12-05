@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Validación del prototipo | Ciudad Verde</title>
+  <title>Validación del prototipo | Ciudad Verde – SARM</title>
   <link rel="stylesheet" href="../css/modo-prueba.css">
   <style>
     :root { color-scheme: light; font-family: Arial, sans-serif; font-size: 16px; }
@@ -11,10 +11,10 @@
     h1 { margin-top: 0; font-size: 1.8rem; }
     p { line-height: 1.5; }
     #resumen { margin: 16px 0 4px; font-weight: 700; }
-    #resultados { padding-left: 28px; }
-    #resultados li { margin: 8px 0; padding: 10px; border-left: 5px solid #555; background: #fff; }
-    #resultados li.correcta { border-color: #087443; }
-    #resultados li.incorrecta { border-color: #a32020; }
+    #resultados, #resultados-sarm { padding-left: 28px; }
+    #resultados li, #resultados-sarm li { margin: 8px 0; padding: 10px; border-left: 5px solid #555; background: #fff; }
+    #resultados li.correcta, #resultados-sarm li.correcta { border-color: #087443; }
+    #resultados li.incorrecta, #resultados-sarm li.incorrecta { border-color: #a32020; }
     .indice-validacion { padding: 16px 20px; border: 1px solid #c9ddd1; border-radius: 12px; background: #fff; }
     .indice-validacion ol { margin: 8px 0 0; padding-left: 22px; }
     .seccion-validacion { margin-top: 32px; padding-top: 16px; border-top: 2px solid #c9ddd1; }
@@ -31,12 +31,13 @@
 </head>
 <body>
   <main>
-    <h1>Validación del prototipo Ciudad Verde</h1>
+    <h1>Validación del prototipo integrado Ciudad Verde – SARM</h1>
     <p>Prototipo de bajo nivel de la alternativa A2 (Proyecto de Ingeniería I, grupo 146): coordinación de la recolección de material reciclable entre hogares y recicladores de oficio en la microzona piloto de San Eduardo, Cúcuta.</p>
     <nav class="indice-validacion" aria-label="Secciones de la validación">
       <strong>Secciones</strong>
       <ol>
         <li><a href="#pruebas">Pruebas automáticas del motor (funcionamiento)</a></li>
+        <li><a href="#pruebas-sarm">Pruebas de la Etapa 5: módulo SARM, suplente, subsectores, estados, robustez y simulador</a></li>
         <li><a href="#escenario">Verificación en la vista demo</a></li>
         <li><a href="#experimentos">Validación experimental: KPI, SIM-01, SIM-02, ESC-01 y REN-01</a></li>
       </ol>
@@ -55,6 +56,19 @@
       <details class="mp-desplegable" id="detalle-pruebas">
         <summary>Ver el resultado de cada prueba</summary>
         <ol id="resultados"></ol>
+      </details>
+    </section>
+
+    <section id="pruebas-sarm" class="seccion-validacion" aria-labelledby="pruebas-sarm-titulo">
+      <h2 id="pruebas-sarm-titulo">1b. Pruebas de la Etapa 5 (prototipo integrado)</h2>
+      <p>Comprueban el módulo SARM (recorrido, volumen, viajes, utilización y cupos), el rol suplente, la afinidad por subsector, las 100 combinaciones de la máquina de estados, 5 000 entradas aleatorias, 300 lotes aleatorios y el simulador del piloto.</p>
+      <div class="mp-acciones">
+        <button class="mp-boton" id="ejecutar-sarm" type="button">Ejecutar pruebas de la Etapa 5</button>
+      </div>
+      <p id="resumen-sarm" role="status" aria-live="polite">Las pruebas de la Etapa 5 todavía no se han ejecutado.</p>
+      <details class="mp-desplegable" id="detalle-sarm">
+        <summary>Ver el resultado de cada prueba</summary>
+        <ol id="resultados-sarm"></ol>
       </details>
     </section>
 
@@ -723,6 +737,30 @@
         estadoEscenario.textContent = `Error al crear el escenario: ${error.message}`;
         console.error(error);
       }
+    });
+  </script>
+  <script type="module">
+    import { ejecutarPruebasSarm } from "./pruebas-sarm.js";
+    const lista = document.querySelector("#resultados-sarm");
+    document.querySelector("#ejecutar-sarm").addEventListener("click", () => {
+      const resumen = document.querySelector("#resumen-sarm");
+      resumen.textContent = "Ejecutando…";
+      setTimeout(() => {
+        const pruebas = ejecutarPruebasSarm();
+        lista.replaceChildren(...pruebas.map((p) => {
+          const li = document.createElement("li");
+          li.className = p.correcta ? "correcta" : "incorrecta";
+          li.textContent = `${p.correcta ? "CORRECTA" : "INCORRECTA"} — [${p.grupo}] ${p.nombre}`;
+          const d = document.createElement("span");
+          d.className = "detalle";
+          d.textContent = p.detalle;
+          li.append(d);
+          return li;
+        }));
+        const correctas = pruebas.filter((p) => p.correcta).length;
+        resumen.textContent = `Resultado de ejecución: ${correctas} de ${pruebas.length} pruebas correctas.`;
+        if (correctas < pruebas.length) document.querySelector("#detalle-sarm").open = true;
+      }, 30);
     });
   </script>
   <script type="module">
